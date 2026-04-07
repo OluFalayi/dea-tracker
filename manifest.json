@@ -1,0 +1,44 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.17/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.17",
+  "version": "1.0.0",
+  "id": "dea-proactive-tracker-2026",
+  "packageName": "com.hca.dea.proactivetracker",
+  "developer": {
+    "name": "HCA DEA Team",
+    "websiteUrl": "YOUR_URL_HERE",
+    "privacyUrl": "YOUR_URL_HERE",
+    "termsOfUseUrl": "YOUR_URL_HERE"
+  },
+  "name": {
+    "short": "DEA Tracker",
+    "full": "Proactive Activity Tracker"
+  },
+  "description": {
+    "short": "DEA team proactive task tracker",
+    "full": "Track proactive actions against team commitments for the DEA Clinical Applications team"
+  },
+  "icons": {
+    "color": "color.png",
+    "outline": "outline.png"
+  },
+  "accentColor": "#1a1917",
+  "staticTabs": [
+    {
+      "entityId": "deaTracker",
+      "name": "DEA Tracker",
+      "contentUrl": "YOUR_URL_HERE",
+      "websiteUrl": "YOUR_URL_HERE",
+      "scopes": [
+        "personal",
+        "team"
+      ]
+    }
+  ],
+  "permissions": [
+    "identity"
+  ],
+  "validDomains": [
+    "YOUR_DOMAIN_HERE"
+  ]
+}
