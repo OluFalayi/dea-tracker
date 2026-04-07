@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proactive Activity Tracker — DEA Team 2026</title>
+<script src="https://res.cdn.office.net/teams-js/2.22.0/js/MicrosoftTeams.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ── Teams theme variables ── */
+:root {
+  --bg: #f5f4f0;
+  --surface: #ffffff;
+  --surface2: #f0efe9;
+  --border: #e2e0d8;
+  --border-strong: #c8c6bc;
+  --text: #1a1917;
+  --text-muted: #6b6960;
+  --text-faint: #9e9d96;
+  --accent: #1a1917;
+  --accent-text: #ffffff;
+  --blue: #1d4ed8;
+  --blue-bg: #eff6ff;
+  --blue-text: #1e40af;
+  --amber: #b45309;
+  --amber-bg: #fffbeb;
+  --amber-text: #92400e;
+  --red: #b91c1c;
+  --red-bg: #fef2f2;
+  --red-text: #991b1b;
+  --green: #15803d;
+  --green-bg: #f0fdf4;
+  --green-text: #166534;
+  --purple: #7c3aed;
+  --purple-bg: #f5f3ff;
+  --purple-text: #5b21b6;
+  --radius: 8px;
+  --radius-lg: 12px;
+  --shadow: 0 1px 3px rgba(0,0,0,0.08),0 1px 2px rgba(0,0,0,0.04);
+  --shadow-lg: 0 4px 16px rgba(0,0,0,0.10),0 2px 6px rgba(0,0,0,0.06);
+}
+
+/* Teams dark theme */
+body.teams-dark {
+  --bg: #1f1f1f;
+  --surface: #2d2d2d;
+  --surface2: #363636;
+  --border: #404040;
+  --border-strong: #555;
+  --text: #f3f2f1;
+  --text-muted: #c8c6c4;
+  --text-faint: #8a8886;
+  --accent: #6264a7;
+  --accent-text: #ffffff;
+  --blue-bg: #1e3a5f;
+  --blue-text: #9cc4f2;
+  --amber-bg: #3d2f0a;
+  --amber-text: #fcd891;
+  --red-bg: #3d1414;
+  --red-text: #f4abab;
+  --green-bg: #133a1e;
+  --green-text: #92d19a;
+  --purple-bg: #2a1f4a;
+  --purple-text: #c5b8f8;
+}
+
+/* Teams contrast theme */
+body.teams-contrast {
+  --bg: #000;
+  --surface: #000;
+  --surface2: #1a1a1a;
+  --border: #fff;
+  --border-strong: #fff;
+  --text: #fff;
+  --text-muted: #e0e0e0;
+  --text-faint: #bbb;
+  --accent: #6264a7;
+  --accent-text: #fff;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:15px;line-height:1.5;transition:background 0.2s,color 0.2s}
+
+/* ── Teams tab header (no full-page header, fits tab chrome) ── */
+.tab-header{background:var(--accent);color:var(--accent-text);padding:14px 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.tab-brand{display:flex;align-items:center;gap:12px}
+.tab-icon{width:32px;height:32px;background:rgba(255,255,255,0.15);border-radius:8px;display:flex;align-items:center;justify-content:center}
+.tab-title{font-size:16px;font-weight:600;letter-spacing:-0.01em}
+.tab-sub{font-size:12px;opacity:0.55;margin-top:1px}
+.tab-actions{display:flex;gap:8px}
+.btn-outline{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);color:rgba(255,255,255,0.9);padding:7px 14px;border-radius:var(--radius);font-size:13px;font-weight:500;cursor:pointer;font-family:inherit;transition:background 0.15s}
+.btn-outline:hover{background:rgba(255,255,255,0.18)}
+.btn-primary{background:#fff;border:none;color:var(--accent);padding:7px 16px;border-radius:var(--radius);font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;transition:opacity 0.15s}
+.btn-primary:hover{opacity:0.88}
+body.teams-dark .btn-primary{color:#1a1917}
+
+/* ── User badge (shows who's logged in) ── */
+.user-badge{display:flex;align-items:center;gap:8px;padding:8px 24px;background:var(--surface);border-bottom:1px solid var(--border);font-size:12px;color:var(--text-muted)}
+.user-avatar{width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--accent-text);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:600;flex-shrink:0}
+
+/* ── Main layout ── */
+.main{max-width:1100px;margin:0 auto;padding:20px 24px}
+
+/* ── Commitments ── */
+.commitments{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:16px 20px;margin-bottom:18px;box-shadow:var(--shadow)}
+.commitments-header{display:flex;align-items:center;justify-content:space-between;cursor:pointer;user-select:none}
+.commitments-title{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-muted)}
+.commit-toggle{font-size:12px;color:var(--text-faint);background:none;border:none;cursor:pointer;font-family:inherit}
+.commit-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px;margin-top:12px}
+.commit-row{display:flex;gap:10px;align-items:flex-start}
+.commit-num{width:20px;height:20px;background:var(--accent);color:var(--accent-text);border-radius:50%;font-size:10px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;font-family:'DM Mono',monospace}
+.commit-text{font-size:13px;color:var(--text-muted);line-height:1.4}
+
+/* ── Stats ── */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:14px 16px;box-shadow:var(--shadow)}
+.stat-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.07em;color:var(--text-faint);margin-bottom:4px}
+.stat-value{font-size:26px;font-weight:300;color:var(--text);font-family:'DM Mono',monospace;letter-spacing:-0.02em}
+.stat-value.risk{color:var(--red)}
+.stat-value.done{color:var(--green)}
+.stat-value.inprog{color:var(--amber)}
+
+/* ── Filter bar ── */
+.filter-bar{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap;align-items:center}
+.filter-sep{width:1px;height:20px;background:var(--border);margin:0 4px}
+.chip{padding:5px 12px;border-radius:20px;border:1px solid var(--border);background:var(--surface);font-size:12px;font-weight:500;color:var(--text-muted);cursor:pointer;transition:all 0.12s;font-family:inherit}
+.chip:hover{border-color:var(--border-strong);color:var(--text)}
+.chip.active{background:var(--accent);border-color:var(--accent);color:var(--accent-text)}
+.chip.risk-chip.active{background:var(--red);border-color:var(--red);color:white}
+
+/* ── Modal ── */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.45);display:flex;align-items:center;justify-content:center;padding:20px;z-index:100;opacity:0;pointer-events:none;transition:opacity 0.18s}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal{background:var(--surface);border-radius:var(--radius-lg);width:100%;max-width:540px;padding:26px;box-shadow:var(--shadow-lg);transform:translateY(10px);transition:transform 0.18s}
+.modal-overlay.open .modal{transform:translateY(0)}
+.modal-title{font-size:16px;font-weight:600;color:var(--text);margin-bottom:18px;letter-spacing:-0.01em}
+.form-group{margin-bottom:13px}
+.form-label{display:block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-muted);margin-bottom:5px}
+.form-input{width:100%;padding:9px 11px;border:1px solid var(--border);border-radius:var(--radius);font-size:14px;font-family:inherit;color:var(--text);background:var(--surface);transition:border-color 0.12s;appearance:none}
+.form-input:focus{outline:none;border-color:var(--accent)}
+.form-input::placeholder{color:var(--text-faint)}
+textarea.form-input{resize:vertical;min-height:66px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.risk-toggle{display:flex;align-items:center;gap:10px;padding:9px 11px;border:1px solid var(--border);border-radius:var(--radius);cursor:pointer;transition:all 0.12s}
+.risk-toggle.flagged{border-color:var(--red);background:var(--red-bg)}
+.risk-toggle input{display:none}
+.risk-dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--border-strong);transition:all 0.12s;flex-shrink:0}
+.risk-toggle.flagged .risk-dot{background:var(--red);border-color:var(--red)}
+.risk-label{font-size:13px;color:var(--text-muted)}
+.risk-toggle.flagged .risk-label{color:var(--red-text);font-weight:500}
+.modal-footer{display:flex;justify-content:flex-end;gap:8px;margin-top:20px;padding-top:16px;border-top:1px solid var(--border)}
+.btn-ghost{background:none;border:1px solid var(--border);color:var(--text-muted);padding:8px 16px;border-radius:var(--radius);font-size:13px;font-weight:500;cursor:pointer;font-family:inherit;transition:all 0.12s}
+.btn-ghost:hover{background:var(--surface2)}
+.btn-save{background:var(--accent);border:none;color:var(--accent-text);padding:8px 20px;border-radius:var(--radius);font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;transition:opacity 0.12s}
+.btn-save:hover{opacity:0.85}
+
+/* ── Task cards ── */
+.tasks-list{display:flex;flex-direction:column;gap:10px}
+.task-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:14px 16px;display:flex;gap:12px;align-items:flex-start;box-shadow:var(--shadow);transition:border-color 0.12s}
+.task-card:hover{border-color:var(--border-strong)}
+.task-card.done{opacity:0.6}
+.task-card.risk-card{border-left:3px solid var(--red);padding-left:13px}
+.check-btn{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--border-strong);background:var(--surface);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;transition:all 0.12s}
+.check-btn:hover{border-color:var(--green)}
+.check-btn.checked{background:var(--green);border-color:var(--green)}
+.check-btn.checked::after{content:'';display:block;width:10px;height:6px;border-left:2px solid white;border-bottom:2px solid white;transform:rotate(-45deg) translateY(-1px)}
+.task-body{flex:1;min-width:0}
+.task-title{font-size:14px;font-weight:500;color:var(--text);letter-spacing:-0.01em;line-height:1.35}
+.task-title.done-text{text-decoration:line-through;color:var(--text-faint)}
+.task-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.tag{font-size:11px;font-weight:500;padding:2px 8px;border-radius:20px}
+.tag-app{background:var(--blue-bg);color:var(--blue-text)}
+.tag-commit{background:var(--purple-bg);color:var(--purple-text)}
+.tag-risk{background:var(--red-bg);color:var(--red-text)}
+.tag-todo{background:var(--surface2);color:var(--text-muted);border:1px solid var(--border)}
+.tag-inprog{background:var(--amber-bg);color:var(--amber-text)}
+.tag-done{background:var(--green-bg);color:var(--green-text)}
+.task-note{font-size:13px;color:var(--text-muted);margin-top:6px;line-height:1.5}
+.task-meta{font-size:11px;color:var(--text-faint);margin-top:6px;font-family:'DM Mono',monospace}
+.task-actions{display:flex;gap:4px;flex-shrink:0;opacity:0;transition:opacity 0.12s}
+.task-card:hover .task-actions{opacity:1}
+.icon-btn{width:28px;height:28px;border:none;background:none;cursor:pointer;border-radius:6px;display:flex;align-items:center;justify-content:center;transition:background 0.12s;color:var(--text-faint)}
+.icon-btn:hover{background:var(--surface2);color:var(--text-muted)}
+.icon-btn svg{width:14px;height:14px}
+
+/* ── Empty ── */
+.empty{text-align:center;padding:56px 24px;color:var(--text-faint);font-size:14px}
+.empty strong{display:block;color:var(--text-muted);font-size:15px;margin-bottom:4px}
+
+/* ── Toast ── */
+.toast{position:fixed;bottom:20px;right:20px;background:var(--accent);color:var(--accent-text);padding:9px 16px;border-radius:var(--radius);font-size:13px;font-weight:500;box-shadow:var(--shadow-lg);transform:translateY(14px);opacity:0;transition:all 0.2s;z-index:200}
+.toast.show{transform:translateY(0);opacity:1}
+
+/* ── Delete confirm ── */
+.del-confirm{display:inline-flex;gap:4px;align-items:center}
+.btn-del-yes{font-size:11px;padding:2px 7px;background:var(--red-bg);border:1px solid var(--red);color:var(--red-text);border-radius:4px;cursor:pointer;font-family:inherit;font-weight:600}
+.btn-del-no{font-size:11px;padding:2px 7px;background:none;border:1px solid var(--border);color:var(--text-muted);border-radius:4px;cursor:pointer;font-family:inherit}
+
+/* ── Sync indicator ── */
+.sync-bar{font-size:11px;color:var(--text-faint);padding:6px 24px;text-align:right;font-family:'DM Mono',monospace}
+.sync-bar.saving{color:var(--amber)}
+.sync-bar.saved{color:var(--green)}
+
+@media(max-width:600px){
+  .main{padding:14px 12px}
+  .tab-header{padding:12px 16px}
+  .stats{grid-template-columns:1fr 1fr}
+  .form-row{grid-template-columns:1fr}
+  .user-badge{padding:7px 16px}
+}
+@media(max-width:380px){.stats{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- Teams-aware header -->
+<header class="tab-header">
+  <div class="tab-brand">
+    <div class="tab-icon">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+      </svg>
+    </div>
+    <div>
+      <div class="tab-title">Proactive Activity Tracker</div>
+      <div class="tab-sub">DEA Team · Post-Expanse 2026 · Clinical Applications</div>
+    </div>
+  </div>
+  <div class="tab-actions">
+    <button class="btn-outline" onclick="exportCSV()">Export CSV</button>
+    <button class="btn-primary" onclick="openModal()">+ Add task</button>
+  </div>
+</header>
+
+<!-- Who's viewing (populated by Teams SDK) -->
+<div class="user-badge" id="user-badge" style="display:none">
+  <div class="user-avatar" id="user-avatar">?</div>
+  <span id="user-name">Loading…</span>
+  <span style="margin-left:auto;opacity:0.5" id="team-name"></span>
+</div>
+
+<div class="sync-bar" id="sync-bar">Tasks saved locally</div>
+
+<main class="main">
+
+  <!-- Commitments -->
+  <div class="commitments">
+    <div class="commitments-header" onclick="toggleCommitments()">
+      <span class="commitments-title">Team commitments (click to expand)</span>
+      <button class="commit-toggle" id="commit-toggle-btn">▼ Show</button>
+    </div>
+    <div id="commit-grid" class="commit-grid" style="display:none"></div>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats">
+    <div class="stat"><div class="stat-label">Total tasks</div><div class="stat-value" id="s-total">0</div></div>
+    <div class="stat"><div class="stat-label">In progress</div><div class="stat-value inprog" id="s-inprog">0</div></div>
+    <div class="stat"><div class="stat-label">Completed</div><div class="stat-value done" id="s-done">0</div></div>
+    <div class="stat"><div class="stat-label">Risks flagged</div><div class="stat-value risk" id="s-risk">0</div></div>
+  </div>
+
+  <!-- Filters -->
+  <div class="filter-bar">
+    <button class="chip active" onclick="setFilter('all',this)">All</button>
+    <button class="chip" onclick="setFilter('todo',this)">To do</button>
+    <button class="chip" onclick="setFilter('inprog',this)">In progress</button>
+    <button class="chip" onclick="setFilter('done',this)">Done</button>
+    <div class="filter-sep"></div>
+    <button class="chip risk-chip" onclick="setFilter('risk',this)">⚑ Risks only</button>
+  </div>
+
+  <div class="tasks-list" id="tasks-list"></div>
+</main>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modal-overlay" onclick="handleOverlayClick(event)">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-title" id="modal-title">New task</div>
+    <div class="form-group">
+      <label class="form-label">Task title *</label>
+      <input class="form-input" type="text" id="f-title" placeholder="e.g. Chase vendor for Q2 roadmap update"/>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Application</label>
+        <select class="form-input" id="f-app"></select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Commitment</label>
+        <select class="form-input" id="f-commit"></select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Status</label>
+        <select class="form-input" id="f-status">
+          <option value="todo">To do</option>
+          <option value="inprog">In progress</option>
+          <option value="done">Done</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Due date (optional)</label>
+        <input class="form-input" type="date" id="f-due"/>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Notes / next steps</label>
+      <textarea class="form-input" id="f-note" placeholder="Owner, context, follow-up actions…"></textarea>
+    </div>
+    <div class="form-group">
+      <label class="risk-toggle" id="risk-toggle" onclick="toggleRisk()">
+        <div class="risk-dot" id="risk-dot"></div>
+        <span class="risk-label" id="risk-label">Flag as risk (raise early)</span>
+      </label>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-ghost" onclick="closeModal()">Cancel</button>
+      <button class="btn-save" onclick="saveTask()">Save task</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ── Data ──
+const APPS=["Alchemy","Blood Tracking","Cochlear Implant","HESSDA","Hug & Kisses","New AEF Server","Old AEF Server","Q-Pulse","QAS - Experian","Teletracking","MediScan","Mirth","Meditech - Scanning & Archiving","Meditech - MRM ECM Scanning and Archiving","K2MS","Iatriscan","ICNET Live","PillCam","GastroChart","Meditex","RI Witness","DARCA HERITAGE (Lister IVF)","General / Team"];
+const COMMITS=[{id:"c1",short:"Engage early",full:"Engage early and often with vendors and stakeholders"},{id:"c2",short:"Drive forward",full:"Don't wait — drive conversations and actions forward"},{id:"c3",short:"Raise risks",full:"Raise risks sooner, not later"},{id:"c4",short:"Pick up the phone",full:"Get on a call rather than endless back-and-forth emails"},{id:"c5",short:"Hold timelines",full:"Hold yourself and each other to agreed timelines"},{id:"c6",short:"Kind & factual",full:"Be kind and factual even in challenging situations"}];
+
+let tasks=[];
+let activeFilter="all";
+let editId=null;
+let riskFlagged=false;
+let commitsOpen=false;
+let pendingDelete=null;
+let storageKey="dea_tasks_2026"; // overridden with Teams user ID when available
+
+// ── Teams SDK initialisation ──
+function initTeams(){
+  try{
+    microsoftTeams.app.initialize().then(()=>{
+      microsoftTeams.app.getContext().then(ctx=>{
+        // Theme
+        applyTeamsTheme(ctx.app?.theme||"default");
+        microsoftTeams.app.registerOnThemeChangeHandler(applyTeamsTheme);
+
+        // User identity
+        const user=ctx.user;
+        const name=user?.displayName||user?.userPrincipalName||"";
+        const teamName=ctx.team?.displayName||ctx.channel?.displayName||"";
+        if(name){
+          document.getElementById("user-badge").style.display="flex";
+          document.getElementById("user-name").textContent=name;
+          document.getElementById("team-name").textContent=teamName;
+          const initials=name.split(" ").map(n=>n[0]).join("").substring(0,2).toUpperCase();
+          document.getElementById("user-avatar").textContent=initials;
+          // Scope storage per user so each person has their own tasks
+          storageKey="dea_tasks_2026_"+(user?.id||name.replace(/\s/g,"_"));
+        }
+        load();render();
+      }).catch(()=>{load();render();});
+    }).catch(()=>{load();render();});
+  } catch(e){
+    // Not in Teams — fall back to standard localStorage
+    load();render();
+  }
+}
+
+function applyTeamsTheme(theme){
+  document.body.classList.remove("teams-dark","teams-contrast");
+  if(theme==="dark")document.body.classList.add("teams-dark");
+  else if(theme==="contrast")document.body.classList.add("teams-contrast");
+}
+
+// ── Storage ──
+function save(){
+  try{localStorage.setItem(storageKey,JSON.stringify(tasks));setSyncBar("saved");}
+  catch(e){setSyncBar("error");}
+}
+function load(){
+  try{tasks=JSON.parse(localStorage.getItem(storageKey)||"[]");}
+  catch(e){tasks=[];}
+}
+function setSyncBar(state){
+  const el=document.getElementById("sync-bar");
+  el.className="sync-bar "+state;
+  if(state==="saving"){el.textContent="Saving…";}
+  else if(state==="saved"){el.textContent="All changes saved · "+new Date().toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"});setTimeout(()=>{el.className="sync-bar";el.textContent="Tasks saved locally";},2000);}
+  else{el.textContent="Save error — check browser storage";}
+}
+
+// ── DOM init ──
+function init(){
+  const appSel=document.getElementById("f-app");
+  APPS.forEach(a=>{const o=document.createElement("option");o.value=a;o.textContent=a;appSel.appendChild(o);});
+  const cSel=document.getElementById("f-commit");
+  COMMITS.forEach(c=>{const o=document.createElement("option");o.value=c.id;o.textContent=c.short;cSel.appendChild(o);});
+  const grid=document.getElementById("commit-grid");
+  COMMITS.forEach((c,i)=>{
+    const d=document.createElement("div");d.className="commit-row";
+    d.innerHTML=`<div class="commit-num">${i+1}</div><div class="commit-text">${c.full}</div>`;
+    grid.appendChild(d);
+  });
+  initTeams();
+}
+
+function toggleCommitments(){
+  commitsOpen=!commitsOpen;
+  document.getElementById("commit-grid").style.display=commitsOpen?"grid":"none";
+  document.getElementById("commit-toggle-btn").textContent=commitsOpen?"▲ Hide":"▼ Show";
+}
+
+// ── Modal ──
+function openModal(id){
+  editId=id||null;riskFlagged=false;
+  if(id){
+    const t=tasks.find(x=>x.id===id);if(!t)return;
+    document.getElementById("modal-title").textContent="Edit task";
+    document.getElementById("f-title").value=t.title;
+    document.getElementById("f-app").value=t.app;
+    document.getElementById("f-commit").value=t.commit;
+    document.getElementById("f-status").value=t.status;
+    document.getElementById("f-due").value=t.due||"";
+    document.getElementById("f-note").value=t.note||"";
+    riskFlagged=t.risk;updateRiskUI();
+  } else {
+    document.getElementById("modal-title").textContent="New task";
+    document.getElementById("f-title").value="";
+    document.getElementById("f-app").selectedIndex=0;
+    document.getElementById("f-commit").selectedIndex=0;
+    document.getElementById("f-status").value="todo";
+    document.getElementById("f-due").value="";
+    document.getElementById("f-note").value="";
+    riskFlagged=false;updateRiskUI();
+  }
+  document.getElementById("modal-overlay").classList.add("open");
+  setTimeout(()=>document.getElementById("f-title").focus(),100);
+}
+function closeModal(){document.getElementById("modal-overlay").classList.remove("open");editId=null;}
+function handleOverlayClick(e){if(e.target===document.getElementById("modal-overlay"))closeModal();}
+function toggleRisk(){riskFlagged=!riskFlagged;updateRiskUI();}
+function updateRiskUI(){
+  const toggle=document.getElementById("risk-toggle");
+  const label=document.getElementById("risk-label");
+  if(riskFlagged){toggle.classList.add("flagged");label.textContent="Flagged as risk ✓";}
+  else{toggle.classList.remove("flagged");label.textContent="Flag as risk (raise early)";}
+}
+
+// ── Save task ──
+function saveTask(){
+  const title=document.getElementById("f-title").value.trim();
+  if(!title){document.getElementById("f-title").focus();return;}
+  const dateStr=new Date().toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"});
+  setSyncBar("saving");
+  if(editId){
+    const idx=tasks.findIndex(t=>t.id===editId);
+    if(idx>-1)tasks[idx]={...tasks[idx],title,app:document.getElementById("f-app").value,commit:document.getElementById("f-commit").value,status:document.getElementById("f-status").value,due:document.getElementById("f-due").value,note:document.getElementById("f-note").value.trim(),risk:riskFlagged};
+    showToast("Task updated");
+  } else {
+    tasks.unshift({id:Date.now(),title,app:document.getElementById("f-app").value,commit:document.getElementById("f-commit").value,status:document.getElementById("f-status").value,due:document.getElementById("f-due").value,note:document.getElementById("f-note").value.trim(),risk:riskFlagged,created:dateStr});
+    showToast("Task added");
+  }
+  save();closeModal();render();
+}
+
+// ── Filters ──
+function setFilter(f,el){activeFilter=f;document.querySelectorAll(".chip").forEach(c=>c.classList.remove("active"));el.classList.add("active");render();}
+
+// ── Toggle done ──
+function toggleDone(id){const t=tasks.find(x=>x.id===id);if(!t)return;t.status=t.status==="done"?"todo":"done";save();render();}
+
+// ── Delete ──
+function confirmDelete(id){pendingDelete=id;render();}
+function cancelDelete(){pendingDelete=null;render();}
+function doDelete(id){tasks=tasks.filter(t=>t.id!==id);pendingDelete=null;save();render();showToast("Task removed");}
+
+// ── Helpers ──
+function getCommit(id){return(COMMITS.find(c=>c.id===id)||{short:"—"}).short;}
+function statusTag(s){if(s==="done")return`<span class="tag tag-done">Done</span>`;if(s==="inprog")return`<span class="tag tag-inprog">In progress</span>`;return`<span class="tag tag-todo">To do</span>`;}
+function formatDue(d){if(!d)return"";const dt=new Date(d+"T00:00:00");const today=new Date();today.setHours(0,0,0,0);const diff=Math.round((dt-today)/86400000);const label=dt.toLocaleDateString("en-GB",{day:"2-digit",month:"short"});if(diff<0)return` · <span style="color:var(--red);font-weight:500">Due ${label} (overdue)</span>`;if(diff===0)return` · <span style="color:var(--amber);font-weight:500">Due today</span>`;if(diff<=3)return` · <span style="color:var(--amber)">Due ${label}</span>`;return` · Due ${label}`;}
+function escHtml(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+
+// ── Render ──
+function render(){
+  let filtered=tasks;
+  if(activeFilter==="todo")filtered=tasks.filter(t=>t.status==="todo");
+  else if(activeFilter==="inprog")filtered=tasks.filter(t=>t.status==="inprog");
+  else if(activeFilter==="done")filtered=tasks.filter(t=>t.status==="done");
+  else if(activeFilter==="risk")filtered=tasks.filter(t=>t.risk);
+  document.getElementById("s-total").textContent=tasks.length;
+  document.getElementById("s-inprog").textContent=tasks.filter(t=>t.status==="inprog").length;
+  document.getElementById("s-done").textContent=tasks.filter(t=>t.status==="done").length;
+  document.getElementById("s-risk").textContent=tasks.filter(t=>t.risk).length;
+  const list=document.getElementById("tasks-list");
+  if(!filtered.length){
+    list.innerHTML=`<div class="empty"><strong>${tasks.length===0?"No tasks yet":"No tasks match this filter"}</strong>${tasks.length===0?"Add your first proactive action using the button above.":""}</div>`;
+    return;
+  }
+  list.innerHTML=filtered.map(t=>{
+    const isDone=t.status==="done";
+    const isPending=pendingDelete===t.id;
+    return`<div class="task-card ${isDone?"done":""} ${t.risk?"risk-card":""}">
+      <div class="check-btn ${isDone?"checked":""}" onclick="toggleDone(${t.id})"></div>
+      <div class="task-body">
+        <div class="task-title ${isDone?"done-text":""}">${escHtml(t.title)}</div>
+        <div class="task-tags">
+          <span class="tag tag-app">${escHtml(t.app)}</span>
+          <span class="tag tag-commit">${escHtml(getCommit(t.commit))}</span>
+          ${statusTag(t.status)}
+          ${t.risk?`<span class="tag tag-risk">⚑ Risk flagged</span>`:""}
+        </div>
+        ${t.note?`<div class="task-note">${escHtml(t.note)}</div>`:""}
+        <div class="task-meta">${t.created?"Added "+t.created:""}${formatDue(t.due)}</div>
+      </div>
+      <div class="task-actions">
+        ${isPending?`<div class="del-confirm"><button class="btn-del-yes" onclick="doDelete(${t.id})">Delete</button><button class="btn-del-no" onclick="cancelDelete()">Cancel</button></div>`:`<button class="icon-btn" title="Edit" onclick="openModal(${t.id})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button><button class="icon-btn" title="Delete" onclick="confirmDelete(${t.id})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4h6v2"/></svg></button>`}
+      </div>
+    </div>`;
+  }).join("");
+}
+
+// ── Export CSV ──
+function exportCSV(){
+  if(!tasks.length){showToast("No tasks to export");return;}
+  const headers=["Title","Application","Commitment","Status","Risk","Due","Notes","Added"];
+  const rows=tasks.map(t=>[t.title,t.app,getCommit(t.commit),t.status,t.risk?"Yes":"No",t.due||"",t.note||"",t.created||""]);
+  const csv=[headers,...rows].map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(",")).join("\n");
+  const blob=new Blob([csv],{type:"text/csv"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");a.href=url;a.download="dea-tasks-2026.csv";a.click();
+  URL.revokeObjectURL(url);showToast("Exported to CSV");
+}
+
+// ── Toast ──
+function showToast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200);}
+
+// ── Keyboard ──
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape")closeModal();
+  if((e.metaKey||e.ctrlKey)&&e.key==="Enter"&&document.getElementById("modal-overlay").classList.contains("open"))saveTask();
+});
+
+init();
+</script>
+</body>
+</html>
